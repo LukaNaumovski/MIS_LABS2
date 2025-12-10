@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/meal_service.dart';
+import '../services/favorites_service.dart';
 import '../widgets/meal_grid_item.dart';
 import 'recipe_detail_screen.dart';
 
@@ -18,6 +19,7 @@ class MealsByCategoryScreen extends StatefulWidget {
 
 class _MealsByCategoryScreenState extends State<MealsByCategoryScreen> {
   final MealService _mealService = MealService();
+  final FavoritesService _favoritesService = FavoritesService();
   List<Meal> _meals = [];
   List<Meal> _filteredMeals = [];
   bool _isLoading = true;
@@ -147,6 +149,7 @@ class _MealsByCategoryScreenState extends State<MealsByCategoryScreen> {
                                 }
                               }
                             },
+                            favoritesService: _favoritesService,
                           );
                         },
                       ),
